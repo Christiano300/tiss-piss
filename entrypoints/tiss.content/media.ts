@@ -8,51 +8,67 @@ import speechBubbleIcon from "/icons/AtIconsSpeechBubble.svg";
 import starIcon from "/icons/AtIconsStar.svg";
 import upDownArrowIcon from "/icons/AtIconsArrowDownArrowUp.svg";
 import trashIcon from "/icons/AtIconsTrashCan.svg";
-import tuwelLogo from "/TUWEL_Logo.png";
+import tuwelLogo from "/TUWEL_Logo.svg";
+import lectureTubeLogo from "/LectureTube.png";
 
 const icons = {
-    "check": checkmarkIcon,
-    "cross": crossIcon,
-    "flag": flagIcon,
-    "info": infoIcon,
-    "arrow-right": arrowRightIcon,
-    "circle-check": circleCheckIcon,
-    "speech-bubble": speechBubbleIcon,
-    "star": starIcon,
-    "up-down-arrow": upDownArrowIcon,
-    "trash": trashIcon,
-}
+  check: checkmarkIcon,
+  cross: crossIcon,
+  flag: flagIcon,
+  info: infoIcon,
+  "arrow-right": arrowRightIcon,
+  "circle-check": circleCheckIcon,
+  "speech-bubble": speechBubbleIcon,
+  star: starIcon,
+  "up-down-arrow": upDownArrowIcon,
+  trash: trashIcon,
+};
 
-const iconReplacements: Record<string, string> = {
-    "/icons/tick.png": checkmarkIcon,
-    "/icons/cross.png": crossIcon,
-    "/icons/flag-yellow.png": flagIcon,
-    "/icons/info_grey.png": infoIcon,
-    "/icons/arrow-right-green.png": arrowRightIcon,
-    "/icons/tick-circle.png": circleCheckIcon,
-    "/icons/balloons.png": speechBubbleIcon,
-    "/icons/star.png": starIcon,
-    "/icons/move-row.png": upDownArrowIcon,
-    "/icons/bin--metal.png": trashIcon,
-    "/course/jakarta.faces.resource/tuwel_logo.png?ln=images&v=5.36.7": tuwelLogo,
-}
+const iconReplacements: Record<string, { icon: string; colorLight?: string; colorDark?: string }> =
+  {
+    "/icons/tick.png": { icon: checkmarkIcon },
+    "/icons/cross.png": { icon: crossIcon },
+    "/icons/flag-yellow.png": { icon: flagIcon },
+    "/icons/info_grey.png": { icon: infoIcon },
+    "/icons/arrow-right-green.png": { icon: arrowRightIcon },
+    "/icons/tick-circle.png": { icon: circleCheckIcon },
+    "/icons/balloons.png": { icon: speechBubbleIcon, colorLight: "#335", colorDark: "#eee" },
+    "/icons/star.png": { icon: starIcon, colorLight: "rgb(255, 213, 0)" },
+    "/icons/move-row.png": { icon: upDownArrowIcon, colorLight: "#335" },
+    "/icons/bin--metal.png": { icon: trashIcon, colorLight: "#888" },
+  };
 
-export function replaceIcon(element: HTMLImageElement, baseUrl: string) {
-    const src = element.getAttribute("src");
-    if (!src) return;
-    const relativeSrc = src.startsWith(baseUrl) ? src.substring(baseUrl.length) : src;
-    const replacement = iconReplacements[relativeSrc];
-    if (replacement) {
-        // all the files are in public, so the path is safe
-        element.setAttribute("src", browser.runtime.getURL(replacement as any));
+const extraReplacements: Record<string, { icon: string; colorLight?: string; colorDark?: string }> =
+  {
+    "/course/jakarta.faces.resource/tuwel_logo.png": { icon: tuwelLogo },
+    "/course/jakarta.faces.resource/lecture_tube_logo.png": { icon: lectureTubeLogo },
+  };
+
+export function replaceImageURL(element: HTMLImageElement, baseUrl: string, isLightMode: boolean) {
+  const src = element.getAttribute("src");
+  if (!src) return;
+  const relativeSrc = src.startsWith(baseUrl) ? src.substring(baseUrl.length) : src;
+  const replacement =
+    iconReplacements[relativeSrc] ||
+    Object.entries(extraReplacements).find(([key]) => relativeSrc.startsWith(key))?.[1];
+  if (replacement) {
+    // all the files are in public, so the path is safe
+    element.setAttribute("src", browser.runtime.getURL(replacement.icon as any));
+
+    const replacementColor = isLightMode ? replacement.colorLight : replacement.colorDark;
+    if (replacementColor) {
+      element.style.background = replacementColor;
+      element.style.mask = `url(${browser.runtime.getURL(replacement.icon as any)}) center / contain no-repeat`;
+      element.style.objectPosition = "calc(1px * infinity)";
     }
+  }
 }
 
 export function replaceBackgroundIcon(element: HTMLElement, icon: keyof typeof icons) {
-    const iconUrl = browser.runtime.getURL(icons[icon] as any);
-    element.style.backgroundImage = `url(${iconUrl})`;
+  const iconUrl = browser.runtime.getURL(icons[icon] as any);
+  element.style.backgroundImage = `url(${iconUrl})`;
 }
 
 export function replaceTuwelLogo(element: HTMLImageElement) {
-    element.setAttribute("src", browser.runtime.getURL(tuwelLogo as any));
+  element.setAttribute("src", browser.runtime.getURL(tuwelLogo as any));
 }

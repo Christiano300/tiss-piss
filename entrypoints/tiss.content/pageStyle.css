@@ -30,6 +30,34 @@
   --radius-sm: 6px;
 }
 
+:root[data-theme="light"] {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #f0f3f8;
+  --surface-3: #e6ebf2;
+  --border: #d6dde6;
+  --border-strong: #bfc8d4;
+  --text: #1a2230;
+  --text-muted: #4b5a6b;
+  --text-faint: #8a98a8;
+  --link: #1a6fa8;
+  --accent-info: #2dc3ff;
+  --link-hover: #0f5a8a;
+  --accent-lehre: #ee811c;
+  --msg-info: #1a6fa8;
+  --msg-success: #2e8b3f;
+  --msg-warn: #a86a00;
+  --msg-error: #c0392b;
+
+  & #piss-tuLogo > img {
+    filter: brightness(0) saturate(100%) invert(34%) sepia(55%) saturate(2110%) hue-rotate(194deg) brightness(92%) contrast(89%);
+  }
+
+  #logo a {
+    color: var(--text-muted);
+  }
+}
+
 body:not(.hilfe) {
   background: var(--bg);
   color: var(--text);
@@ -109,7 +137,7 @@ body:not(.hilfe) {
     font-size: 4rem;
     font-family: var(--font-ui);
     font-weight: 800;
-    color: #ffffff;
+    color: #fff;
     letter-spacing: 0.04em;
 
     .logo-sep {
@@ -293,7 +321,7 @@ body:not(.hilfe) {
       }
 
       li.ui-tabs-selected a {
-        background: var(--border-strong) !important;
+        background: var(--surface-3) !important;
       }
     }
   }
@@ -459,10 +487,6 @@ body:is(.organisation, .forschung, .lehre) {
     a > .toolLogout {
       background: none;
       padding: 0;
-    }
-
-    .toolHome {
-      padding-left: 0;
     }
   }
 

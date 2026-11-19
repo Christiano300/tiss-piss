@@ -9,14 +9,13 @@ export default defineConfig({
   }),
   webExt: {
     startUrls: ["https://tiss.tuwien.ac.at/"],
-    chromiumArgs: ["--user-data-dir=./.wxt/chrome-profile", "--remote-debugging-port=9222"],
     keepProfileChanges: true,
   },
   manifest: ({ browser }) => ({
     permissions: browser === "chrome" ? ["favicon", "storage"] : ["storage"],
     web_accessible_resources: [
       {
-        resources: ["icons/*.svg", "TUWEL_Logo.png"],
+        resources: ["icons/*.svg", "TUWEL_Logo.svg", "LectureTube.png"],
         matches: ["*://*.tiss.tuwien.ac.at/*"],
       },
     ],

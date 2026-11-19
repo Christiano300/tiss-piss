@@ -3,7 +3,7 @@ import "./shadowStyle.css";
 import { mountDashboard } from "./dashboard";
 import { injectNavStars } from "./navFavorites";
 import { runGroupListScript } from "./groups";
-import { replaceIcon, replaceBackgroundIcon } from "./media";
+import { replaceImageURL, replaceBackgroundIcon } from "./media";
 import SpotilightSearch from "@/components/SpotilightSearch.vue";
 
 const searchItems = ref(buildSearchItems());
@@ -30,19 +30,25 @@ declare global {
 export default defineContentScript({
   matches: ["*://*.tiss.tuwien.ac.at/*"],
   cssInjectionMode: "ui",
+  runAt: "document_end",
   async main(ctx) {
+    // We're on a subpage belonging to help - nothing should be done here
+    if (document.body.classList.contains("hilfe")) {
+      return;
+    }
+
     // find out asset base url, usually static/<version>/global
     const assetBaseUrl = document
       .querySelector('link[rel="stylesheet"][href$="basic.css"]')
       ?.getAttribute("href")
       ?.match(/(.+?)\/css\/.+?.css/)?.[1];
-    if (assetBaseUrl) {
-      document.documentElement.style.setProperty("--base-url", assetBaseUrl);
-    }
 
-    // We're on a subpage belonging to help - nothing should be done here
-    if (document.body.classList.contains("hilfe")) {
-      return;
+    let isLightMode = false;
+    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+      isLightMode = true;
     }
 
     // inject css
@@ -72,7 +78,7 @@ export default defineContentScript({
     checkCustomPages();
 
     document.querySelectorAll("img").forEach((el) => {
-      replaceIcon(el, assetBaseUrl ?? "");
+      replaceImageURL(el, assetBaseUrl ?? "", isLightMode);
     });
 
     document.querySelectorAll(".item-incomplete .ui-accordion-header").forEach((el) => {
@@ -83,29 +89,10 @@ export default defineContentScript({
       replaceBackgroundIcon(el as HTMLElement, "check");
     });
 
-    const favorites = JSON.parse(localStorage.getItem("tiss-piss-favorites") || "{}") as Record<
-      string,
-      { type: string; name: string; url: string }
-    >;
-    const searchItems =
-      Object.entries(favorites).map(([courseNr, { type, name, url }]) => ({
-        id: `course-${courseNr}`,
-        name: `${type} ${name} (${courseNr})`,
-        description: "Favoriten",
-        url,
-      })) || [];
-    searchItems.push({
-      id: "calendar",
-      name: "Calendar",
-      description: "Seiten",
-      url: "/events/personSchedule.xhtml",
-    });
-
     const ui = await createShadowRootUi(ctx, {
       name: "piss-spotlight-search",
       position: "overlay",
       anchor: "body",
-      zIndex: -1,
 
       onMount(container) {
         const app = createApp(Root);
@@ -123,10 +110,16 @@ export default defineContentScript({
 });
 
 function buildSearchItems() {
-  const favorites = JSON.parse(localStorage.getItem("tiss-piss-favorites") || "{}") as Record<
-    string,
-    { type: string; name: string; url: string }
-  >;
+  let favorites = {} as Record<string, { type: string; name: string; url: string }>;
+  try {
+    favorites = JSON.parse(localStorage.getItem("tiss-piss-favorites") || "{}");
+  } catch {}
+
+  if (!favorites || typeof favorites !== "object") {
+    favorites = {};
+  }
+
+  const translatedPages = window.PISSLocale === "de" ? "Seiten" : "Pages";
 
   return [
     ...Object.entries(favorites).map(([courseNr, { type, name, url }]) => ({
@@ -137,9 +130,15 @@ function buildSearchItems() {
     })),
     {
       id: "calendar",
-      name: "Calendar",
-      description: "Seiten",
+      name: window.PISSLocale === "de" ? "Kalender" : "Calendar",
+      description: translatedPages,
       url: "/events/personSchedule.xhtml",
+    },
+    {
+      id: "favorites",
+      name: window.PISSLocale === "de" ? "Favoriten" : "Favorites",
+      description: translatedPages,
+      url: "/education/favorites.xhtml",
     },
   ];
 }
@@ -150,7 +149,7 @@ function checkCustomPages() {
   };
 
   const psite = new URLSearchParams(window.location.search).get("psite");
-  const entry = customPageMap[psite ?? ""];
+  const entry = Object.hasOwn(customPageMap, psite ?? "") ? customPageMap[psite ?? ""] : undefined;
   if (!entry) return;
   const [selector, mountFn] = entry;
   const container = document.querySelector(selector);
@@ -229,7 +228,7 @@ function storeFavorites() {
       const url = link?.href || "";
       return [courseNr, { type, name, url }];
     })
-    .filter(([courseNr, _]) => courseNr);
+    .filter(([courseNr]) => courseNr);
 
   localStorage.setItem("tiss-piss-favorites", JSON.stringify(Object.fromEntries(favs)));
   refreshSearchItems();

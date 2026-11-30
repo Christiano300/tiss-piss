@@ -11,8 +11,8 @@ export default defineConfig({
     startUrls: ["https://tiss.tuwien.ac.at/"],
     keepProfileChanges: true,
   },
-  manifest: ({ browser }) => ({
-    permissions: browser === "chrome" ? ["favicon", "storage"] : ["storage"],
+  manifest: () => ({
+    permissions: ["storage"],
     web_accessible_resources: [
       {
         resources: ["icons/*.svg", "TUWEL_Logo.svg", "LectureTube.png"],

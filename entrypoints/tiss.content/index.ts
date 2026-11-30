@@ -3,23 +3,8 @@ import "./shadowStyle.css";
 import { mountDashboard } from "./dashboard";
 import { injectNavStars } from "./navFavorites";
 import { runGroupListScript } from "./groups";
-import { replaceImageURL, replaceBackgroundIcon } from "./media";
-import SpotilightSearch from "@/components/SpotilightSearch.vue";
-
-const searchItems = ref(buildSearchItems());
-
-const Root = defineComponent({
-  setup() {
-    return () =>
-      h(SpotilightSearch, {
-        values: searchItems.value,
-      });
-  },
-});
-
-function refreshSearchItems() {
-  searchItems.value = buildSearchItems();
-}
+import { replaceImageURL, replaceBackgroundIcon, replaceSheetIcon } from "./media";
+import { mountSearch, refreshSearchItems } from "./spotlight";
 
 declare global {
   interface Window {
@@ -41,7 +26,7 @@ export default defineContentScript({
     const assetBaseUrl = document
       .querySelector('link[rel="stylesheet"][href$="basic.css"]')
       ?.getAttribute("href")
-      ?.match(/(.+?)\/css\/.+?.css/)?.[1];
+      ?.match(/(https:\/\/tiss.tuwien.ac.at[/\w.-]+?)\/css\/.+?.css/)?.[1];
 
     let isLightMode = false;
     if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -58,6 +43,8 @@ export default defineContentScript({
 
     // get locale
     window.PISSLocale = document.documentElement.lang || "en";
+
+    refreshSearchItems();
 
     // cleanup header html
     cleanupHtml(assetBaseUrl);
@@ -77,71 +64,35 @@ export default defineContentScript({
 
     checkCustomPages();
 
-    document.querySelectorAll("img").forEach((el) => {
-      replaceImageURL(el, assetBaseUrl ?? "", isLightMode);
-    });
+    replaceImages(assetBaseUrl, isLightMode);
 
-    document.querySelectorAll(".item-incomplete .ui-accordion-header").forEach((el) => {
-      replaceBackgroundIcon(el as HTMLElement, "cross");
-    });
-
-    document.querySelectorAll(".item-complete .ui-accordion-header").forEach((el) => {
-      replaceBackgroundIcon(el as HTMLElement, "check");
-    });
-
-    const ui = await createShadowRootUi(ctx, {
-      name: "piss-spotlight-search",
-      position: "overlay",
-      anchor: "body",
-
-      onMount(container) {
-        const app = createApp(Root);
-        app.mount(container);
-        return app;
-      },
-
-      onRemove(app) {
-        app?.unmount();
-      },
-    });
-
-    ui.mount();
+    await mountSearch(ctx);
   },
 });
 
-function buildSearchItems() {
-  let favorites = {} as Record<string, { type: string; name: string; url: string }>;
-  try {
-    favorites = JSON.parse(localStorage.getItem("tiss-piss-favorites") || "{}");
-  } catch {}
+function replaceImages(assetBaseUrl: string | undefined, isLightMode: boolean) {
+  document.querySelectorAll("img").forEach((el) => {
+    replaceImageURL(el, assetBaseUrl ?? "", isLightMode);
+  });
 
-  if (!favorites || typeof favorites !== "object") {
-    favorites = {};
-  }
+  document.querySelectorAll(".item-incomplete .ui-accordion-header").forEach((el) => {
+    replaceBackgroundIcon(el as HTMLElement, "cross");
+  });
 
-  const translatedPages = window.PISSLocale === "de" ? "Seiten" : "Pages";
+  document.querySelectorAll(".item-complete .ui-accordion-header").forEach((el) => {
+    replaceBackgroundIcon(el as HTMLElement, "check");
+  });
 
-  return [
-    ...Object.entries(favorites).map(([courseNr, { type, name, url }]) => ({
-      id: `course-${courseNr}`,
-      name: `${type} ${name} (${courseNr})`,
-      description: "Favoriten",
-      url,
-    })),
-    {
-      id: "calendar",
-      name: window.PISSLocale === "de" ? "Kalender" : "Calendar",
-      description: translatedPages,
-      url: "/events/personSchedule.xhtml",
-    },
-    {
-      id: "favorites",
-      name: window.PISSLocale === "de" ? "Favoriten" : "Favorites",
-      description: translatedPages,
-      url: "/education/favorites.xhtml",
-    },
-  ];
+  document.querySelectorAll(".ui-icon").forEach((el) => {
+    replaceSheetIcon(el as HTMLElement, isLightMode);
+  });
+
+  document.querySelectorAll("#contact_email").forEach((el) => {
+    replaceBackgroundIcon(el as HTMLImageElement, "envelope");
+  });
 }
+
+
 
 function checkCustomPages() {
   const customPageMap: Record<string, [string, (container: Element) => void]> = {
@@ -235,20 +186,27 @@ function storeFavorites() {
 }
 
 function cleanupHtml(assetBaseUrl: string | undefined) {
-  document.querySelector("#logo")!.innerHTML = `
+  const logo = document.querySelector("#logo");
+  if (logo)
+    logo.innerHTML = `
     <a href="/education/favorites.xhtml?psite=dash">
       <span class="logo-text">TISS</span>
       <span class="logo-sep"></span>
       <span class="logo-text">PISS</span>
     </a>`;
-  document.querySelector("#tuLogo")!.outerHTML = `
+  const tuLogo = document.querySelector("#tuLogo");
+  if (tuLogo)
+    tuLogo.outerHTML = `
       <a id="piss-tuLogo" href="https://www.tuwien.ac.at/">
        <img src="${assetBaseUrl}/images/mobile/tu_logo.png" alt="TU Wien Logo">
        </a>
     `;
 
   // remove sub-header if empty
-  document.querySelector("#supNavHeaderWrapper")!.remove();
+  const supNavHeaderWrapper = document.querySelector("#supNavHeaderWrapper");
+  if (supNavHeaderWrapper) {
+    supNavHeaderWrapper.remove();
+  }
   const subHeader = document.querySelector("#subHeader");
   const text = subHeader?.innerHTML?.trim();
   if (subHeader && (text === "<br>" || text === "")) {
@@ -256,26 +214,30 @@ function cleanupHtml(assetBaseUrl: string | undefined) {
   }
 
   // cleanup footer html
-  const footer = document.querySelector("#footer")!;
-  const footerShadow = document.querySelector("#footerShadow")!;
-  footer.innerHTML = footerShadow.innerHTML;
-  footer.querySelectorAll('[id^="footerShadow"]').forEach((el) => el.remove());
+  const footer = document.querySelector("#footer");
+  const footerShadow = document.querySelector("#footerShadow");
+  if (footer && footerShadow) {
+    footer.innerHTML = footerShadow.innerHTML;
+    footer.querySelectorAll('[id^="footerShadow"]').forEach((el) => el.remove());
+  }
 
   // move links on the right side of the header actually to the right side of the header
-  const paperHead = document.querySelector("#paperHead")!;
-  const headerRight = document.querySelector("#headerRight")!;
-  headerRight.prepend(paperHead);
+  const paperHead = document.querySelector("#paperHead");
+  const headerRight = document.querySelector("#headerRight");
+  if (headerRight &&  paperHead) headerRight.prepend(paperHead);
 
   // move nav links to header
-  const oldContainer = document.querySelector("#mainNav")!;
-  const target = document.querySelector("#headerCenterInside")!;
-  const newContainer = document.createElement("div");
-  newContainer.id = "piss-headerNav";
-  newContainer.append(...oldContainer.querySelectorAll("div a"));
-  target.prepend(newContainer);
-  oldContainer.remove();
+  const oldContainer = document.querySelector("#mainNav");
+  const target = document.querySelector("#headerCenterInside");
+  if (oldContainer && target) {
+    const newContainer = document.createElement("div");
+    newContainer.id = "piss-headerNav";
+    newContainer.append(...oldContainer.querySelectorAll("div a"));
+    target.prepend(newContainer);
+    oldContainer.remove();
+  }
 
-  (document.querySelector("#lehreLink")! as HTMLLinkElement).href! = "/education/favorites.xhtml";
+  (document.querySelector("#lehreLink")! as HTMLLinkElement).href = "/education/favorites.xhtml";
 
   // remove spacing above group list
   document.getElementById("groupContentForm:groupListPanel")?.querySelector("br")?.remove();

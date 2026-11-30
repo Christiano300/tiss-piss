@@ -484,9 +484,8 @@ body:is(.organisation, .forschung, .lehre) {
       font-weight: 600;
     }
 
-    a > .toolLogout {
+    .toolLogout {
       background: none;
-      padding: 0;
     }
   }
 

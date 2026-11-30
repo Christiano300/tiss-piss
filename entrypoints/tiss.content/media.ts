@@ -8,6 +8,9 @@ import speechBubbleIcon from "/icons/AtIconsSpeechBubble.svg";
 import starIcon from "/icons/AtIconsStar.svg";
 import upDownArrowIcon from "/icons/AtIconsArrowDownArrowUp.svg";
 import trashIcon from "/icons/AtIconsTrashCan.svg";
+import thumbsUpIcon from "/icons/AtIconsThumbsUp.svg";
+import pencilIcon from "/icons/AtIconsPencil.svg";
+import envelopeIcon from "/icons/AtIconsEnvelope.svg";
 import tuwelLogo from "/TUWEL_Logo.svg";
 import lectureTubeLogo from "/LectureTube.png";
 
@@ -22,6 +25,9 @@ const icons = {
   star: starIcon,
   "up-down-arrow": upDownArrowIcon,
   trash: trashIcon,
+  "thumbs-up": thumbsUpIcon,
+  pencil: pencilIcon,
+  envelope: envelopeIcon,
 };
 
 const iconReplacements: Record<string, { icon: string; colorLight?: string; colorDark?: string }> =
@@ -36,6 +42,9 @@ const iconReplacements: Record<string, { icon: string; colorLight?: string; colo
     "/icons/star.png": { icon: starIcon, colorLight: "rgb(255, 213, 0)" },
     "/icons/move-row.png": { icon: upDownArrowIcon, colorLight: "#335" },
     "/icons/bin--metal.png": { icon: trashIcon, colorLight: "#888" },
+    "/icons/thumb-up.png": { icon: thumbsUpIcon },
+    "/icons/pencil.png": { icon: pencilIcon },
+    "/icons/mail.png": { icon: envelopeIcon, colorLight: "#335" },
   };
 
 const extraReplacements: Record<string, { icon: string; colorLight?: string; colorDark?: string }> =
@@ -43,6 +52,13 @@ const extraReplacements: Record<string, { icon: string; colorLight?: string; col
     "/course/jakarta.faces.resource/tuwel_logo.png": { icon: tuwelLogo },
     "/course/jakarta.faces.resource/lecture_tube_logo.png": { icon: lectureTubeLogo },
   };
+
+const iconSheetReplacements: Record<
+  string,
+  { icon: string; colorLight?: string; colorDark?: string }
+> = {
+  "ui-icon-closethick": { icon: crossIcon },
+};
 
 export function replaceImageURL(element: HTMLImageElement, baseUrl: string, isLightMode: boolean) {
   const src = element.getAttribute("src");
@@ -61,6 +77,20 @@ export function replaceImageURL(element: HTMLImageElement, baseUrl: string, isLi
       element.style.mask = `url(${browser.runtime.getURL(replacement.icon as any)}) center / contain no-repeat`;
       element.style.objectPosition = "calc(1px * infinity)";
     }
+  }
+}
+
+export function replaceSheetIcon(element: HTMLElement, isLightMode: boolean) {
+  const className = Array.from(element.classList).find((cls) =>
+    Object.hasOwn(iconSheetReplacements, cls),
+  );
+  if (!className) return;
+  const replacement = iconSheetReplacements[className]!;
+  const replacementColor =
+    (isLightMode ? replacement.colorLight : replacement.colorDark) || "#8C8A8C";
+  if (replacementColor) {
+    element.style.background = replacementColor;
+    element.style.mask = `url(${browser.runtime.getURL(replacement.icon as any)}) center / contain no-repeat`;
   }
 }
 

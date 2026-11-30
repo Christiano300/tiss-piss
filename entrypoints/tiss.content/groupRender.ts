@@ -60,12 +60,12 @@ function getClusterColors(clusteringSectors: ClusteringSector[]): InfoClusteredS
     const colorAssignments = new Map<string, string>();
 
     // First, clusters that always have the same groups get a color and are removed from the pool
-    const keySets = groupings.map(([key, _]) => new Set(key.split(',').map(Number)));
+    const keySets = groupings.map(([key]) => new Set(key.split(',').map(Number)));
 
     for (let i = 0; i < groupings.length;) {
         const canditate = groupings[i];
         if (!canditate) continue;
-        const [key, count] = canditate;
+        const [key, _] = canditate;
         const keySet = new Set(key.split(',').map(Number));
 
         let foundOverlap = false;
@@ -81,7 +81,6 @@ function getClusterColors(clusteringSectors: ClusteringSector[]): InfoClusteredS
         }
         if (!foundOverlap) {
             colorAssignments.set(key, getNextColor());
-            console.log(key);
             groupings.splice(i, 1);
             keySets.splice(i, 1);
         } else {

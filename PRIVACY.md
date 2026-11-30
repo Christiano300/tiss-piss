@@ -28,11 +28,11 @@ This data is stored locally in the user's browser (using local storage) and is n
 
 ---
 
-## 6. Your Rights Under GDPR
+## 4. Your Rights Under GDPR
 
 As a data subject under GDPR, you have right to access, rectify, and delete your personal data. As all collected data is stored locally in your browser, you can manage your data directly through your browser settings. You can also clear your browser's local storage to delete all data collected by TISS PISS.
 
-### 8.3 Managing Cookies
+### Managing Cookies
 
 You can control cookies at the browser level. Each browser provides different methods for managing cookies:
 
@@ -45,7 +45,7 @@ Disabling certain cookies may affect the functionality of both the TISS PISS int
 
 ---
 
-## 13. Changes to This Privacy Policy
+## 5. Changes to This Privacy Policy
 
 We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors.
 
@@ -59,7 +59,7 @@ We encourage you to review this Privacy Policy periodically.
 
 ---
 
-## 14. Contact Us
+## 6. Contact Us
 
 If you have questions, concerns, or requests regarding this Privacy Policy or our data processing practices, please contact us:
 

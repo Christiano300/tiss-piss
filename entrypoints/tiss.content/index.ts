@@ -187,13 +187,15 @@ function storeFavorites() {
 
 function cleanupHtml(assetBaseUrl: string | undefined) {
   const logo = document.querySelector("#logo");
-  if (logo)
+  if (logo) {
+    const pissText = localStorage.getItem("tiss-piss-piss-text") || "PLUS";
     logo.innerHTML = `
     <a href="/education/favorites.xhtml?psite=dash">
       <span class="logo-text">TISS</span>
       <span class="logo-sep"></span>
-      <span class="logo-text">PISS</span>
+      <span class="logo-text">${pissText}</span>
     </a>`;
+  }
   const tuLogo = document.querySelector("#tuLogo");
   if (tuLogo)
     tuLogo.outerHTML = `

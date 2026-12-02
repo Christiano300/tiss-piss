@@ -1,6 +1,6 @@
 # Privacy Policy — TISS PISS
 
-**Last Updated: 30.11.2026**
+**Last Updated: 2.12.2026**
 
 ---
 
@@ -23,6 +23,7 @@ TISS PISS collects the following data from users:
 + **Favorites**: The list of favorite courses and subjects that the user has selected within the TISS PISS interface. 
 + **User Preferences**: Any settings or preferences that the user has configured within the TISS PISS interface (e.g., theme, layout, notifications).
 + **Favorited Pages**: The URLs of the pages that the user has favorited within the TISS PISS interface.
++ **Settings and Configuration**: Related purely to the appearance of the TISS PISS interface.
 
 This data is stored locally in the user's browser (using local storage) and is not transmitted to any server or third party.
 
@@ -47,13 +48,7 @@ Disabling certain cookies may affect the functionality of both the TISS PISS int
 
 ## 5. Changes to This Privacy Policy
 
-We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors.
-
-For material changes, we will:
-- Update the "Last Updated" date at the top of this page
-- Provide prominent notice on our website (e.g., a banner notification)
-- Send email notification to registered users where appropriate
-- Provide at least 30 days' notice before material changes take effect
+We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors. For material changes, we will update the "Last Updated" date at the top of this page
 
 We encourage you to review this Privacy Policy periodically.
 

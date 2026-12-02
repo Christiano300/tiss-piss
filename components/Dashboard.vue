@@ -9,6 +9,16 @@ import {
 const favorites = ref<NavFavorite[]>([]);
 const loadError = ref(false);
 
+const showPiss = ref(localStorage.getItem('tiss-piss-piss-text') === 'PISS');
+
+function togglePiss() {
+  localStorage.setItem('tiss-piss-piss-text', showPiss.value ? 'PISS' : 'PLUS');
+  const logoTextElement = document.querySelector('.logo-text:last-child');
+  if (logoTextElement) {
+    logoTextElement.textContent = showPiss.value ? 'PISS' : 'PLUS';
+  }
+}
+
 onMounted(async () => {
   try {
     document.title = 'Dashboard | TU Wien';
@@ -46,14 +56,18 @@ const groups = computed(() =>
     <p v-else-if="favorites.length === 0" class="piss-dashboard-hint">
       No pinned pages yet. Star pages in the left navigation to pin them here.
     </p>
+    <div>
+      <input type="checkbox" name="piss-text" id="check-piss-text" v-model="showPiss" @change="togglePiss" />
+      <label for="check-piss-text">Show PISS instead of PLUS in the title bar</label>
+    </div>
     <section v-for="group in groups" :key="group.category" class="piss-dashboard-group">
       <h2>{{ group.label }}</h2>
-      <div class="piss-dashboard-grid">
+      <div class="grid grid-cols-5 gap-4">
         <a
           v-for="item in group.items"
           :key="item.href"
           :href="item.href"
-          class="piss-dashboard-card"
+          class="p-3 rounded-lg border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
         >
           {{ item.label }}
         </a>
@@ -61,46 +75,3 @@ const groups = computed(() =>
     </section>
   </div>
 </template>
-
-<style scoped lang="css">
-#piss-dashboard {
-  padding: 8px 0 24px;
-}
-
-#piss-dashboard h1 {
-  margin: 0 0 4px;
-}
-
-.piss-dashboard-hint {
-  color: var(--text-muted);
-}
-
-.piss-dashboard-group {
-  margin-top: 20px;
-}
-
-.piss-dashboard-group h2 {
-  margin: 0 0 10px;
-  font-size: 1.1em;
-}
-
-.piss-dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
-}
-
-.piss-dashboard-card {
-  display: block;
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  text-decoration: none;
-}
-
-.piss-dashboard-card:hover {
-  background: var(--surface-2);
-  text-decoration: none;
-}
-</style>

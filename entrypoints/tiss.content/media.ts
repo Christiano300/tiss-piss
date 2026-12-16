@@ -6,6 +6,7 @@ import arrowRightIcon from "/icons/AtIconsArrowRight_green.svg";
 import circleCheckIcon from "/icons/CircleCheck.svg";
 import speechBubbleIcon from "/icons/AtIconsSpeechBubble.svg";
 import starIcon from "/icons/AtIconsStar.svg";
+import starTickIcon from "/icons/StarCheck.svg";
 import upDownArrowIcon from "/icons/AtIconsArrowDownArrowUp.svg";
 import trashIcon from "/icons/AtIconsTrashCan.svg";
 import thumbsUpIcon from "/icons/AtIconsThumbsUp.svg";
@@ -23,6 +24,7 @@ const icons = {
   "circle-check": circleCheckIcon,
   "speech-bubble": speechBubbleIcon,
   star: starIcon,
+  "star-tick": starTickIcon,
   "up-down-arrow": upDownArrowIcon,
   trash: trashIcon,
   "thumbs-up": thumbsUpIcon,
@@ -40,6 +42,7 @@ const iconReplacements: Record<string, { icon: string; colorLight?: string; colo
     "/icons/tick-circle.png": { icon: circleCheckIcon },
     "/icons/balloons.png": { icon: speechBubbleIcon, colorLight: "#335", colorDark: "#eee" },
     "/icons/star.png": { icon: starIcon, colorLight: "rgb(255, 213, 0)" },
+    "/icons/star-tick.png": { icon: starTickIcon, },
     "/icons/move-row.png": { icon: upDownArrowIcon, colorLight: "#335" },
     "/icons/bin--metal.png": { icon: trashIcon, colorLight: "#888" },
     "/icons/thumb-up.png": { icon: thumbsUpIcon },
@@ -61,6 +64,9 @@ const iconSheetReplacements: Record<
 };
 
 export function replaceImageURL(element: HTMLImageElement, baseUrl: string, isLightMode: boolean) {
+  if (!baseUrl.startsWith("https://tiss.tuwien.ac.at")) {
+    baseUrl = new URL(baseUrl, window.location.origin).toString();
+  }
   const src = element.getAttribute("src");
   if (!src) return;
   const relativeSrc = src.startsWith(baseUrl) ? src.substring(baseUrl.length) : src;

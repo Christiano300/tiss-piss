@@ -19,8 +19,9 @@ const groups: Group[] = [
     { name: "2", status: GroupEnrolStatus.ENROLLED, dates: [], weekDates: [], index: 1 },
     { name: "3", status: GroupEnrolStatus.ENROLLED, dates: [], weekDates: [], index: 2 },
 ];
-const sectors: Sector[] = [{ startWeek: 10, endWeek: 10, length: 1, idx: 0, entries: [] }];
-const sectorClusterings: WeekClustering[] = [{ startWeek: 10, endWeek: 10, length: 1, clusters: [[0, 1], [2]] }];
+const yw = (week: number, year = 2025) => ({ week, year });
+const sectors: Sector[] = [{ startWeek: yw(10), endWeek: yw(10), length: 1, idx: 0, entries: [] }];
+const sectorClusterings: WeekClustering[] = [{ startWeek: yw(10), endWeek: yw(10), length: 1, clusters: [[0, 1], [2]] }];
 
 type MountProps = {
     groups: Group[];
@@ -128,8 +129,8 @@ describe("calcCalendars (via renderGroups)", () => {
 
     it("builds a 7-day grid and puts overlapping entries in separate slots", () => {
         const sectorList: Sector[] = [{
-            startWeek: 10,
-            endWeek: 10,
+            startWeek: yw(10),
+            endWeek: yw(10),
             length: 1,
             idx: 0,
             entries: [
@@ -150,8 +151,8 @@ describe("calcCalendars (via renderGroups)", () => {
             day: 1,
             slots: 2,
             entries: [
-                { cluster: 0, day: 1, startHour: 10, endHour: 12, slot: 0 },
-                { cluster: 1, day: 1, startHour: 11, endHour: 13, slot: 1 },
+                { cluster: 0, groups: [0], day: 1, startHour: 10, endHour: 12, slot: 0 },
+                { cluster: 1, groups: [1], day: 1, startHour: 11, endHour: 13, slot: 1 },
             ],
         });
         // Wednesday: 10-12 and 14-16 do not overlap, so both use slot 0.
@@ -159,8 +160,8 @@ describe("calcCalendars (via renderGroups)", () => {
             day: 3,
             slots: 1,
             entries: [
-                { cluster: 0, day: 3, startHour: 10, endHour: 12, slot: 0 },
-                { cluster: 1, day: 3, startHour: 14, endHour: 16, slot: 0 },
+                { cluster: 0, groups: [0], day: 3, startHour: 10, endHour: 12, slot: 0 },
+                { cluster: 1, groups: [1], day: 3, startHour: 14, endHour: 16, slot: 0 },
             ],
         });
         expect(calendar.days[1]).toEqual({ day: 2, slots: 1, entries: [] });
@@ -169,8 +170,8 @@ describe("calcCalendars (via renderGroups)", () => {
 
     it("frees a slot once its entry has ended", () => {
         const sectorList: Sector[] = [{
-            startWeek: 10,
-            endWeek: 10,
+            startWeek: yw(10),
+            endWeek: yw(10),
             length: 1,
             idx: 0,
             entries: [
@@ -184,17 +185,19 @@ describe("calcCalendars (via renderGroups)", () => {
         const monday = render([infoSector(clusters)], sectorList).allCalendars.get(0)!.days[0]!;
 
         expect(monday.slots).toBe(2);
+        // Entries are slotted in start-time order across clusters: 8-10 takes
+        // slot 0, overlapping 9-11 takes slot 1, and 10-12 reuses slot 0.
         expect(monday.entries.map(entry => [entry.cluster, entry.startHour, entry.slot])).toEqual([
             [0, 8, 0],
-            [0, 10, 0],
             [1, 9, 1],
+            [0, 10, 0],
         ]);
     });
 
     it("renders an identical meeting shared by a cluster only once", () => {
         const sectorList: Sector[] = [{
-            startWeek: 10,
-            endWeek: 10,
+            startWeek: yw(10),
+            endWeek: yw(10),
             length: 1,
             idx: 0,
             entries: [
@@ -207,22 +210,22 @@ describe("calcCalendars (via renderGroups)", () => {
 
         expect(tuesday.slots).toBe(1);
         expect(tuesday.entries).toEqual([
-            { cluster: 0, day: 2, startHour: 10, endHour: 12, slot: 0 },
+            { cluster: 0, groups: [0, 1], day: 2, startHour: 10, endHour: 12, slot: 0 },
         ]);
     });
 
     it("builds one calendar per sector covered by a clustering sector", () => {
         const sectorList: Sector[] = [
             {
-                startWeek: 10,
-                endWeek: 10,
+                startWeek: yw(10),
+                endWeek: yw(10),
                 length: 1,
                 idx: 0,
                 entries: [{ groupIdx: 0, day: 1, startHour: 10, endHour: 12 }],
             },
             {
-                startWeek: 11,
-                endWeek: 11,
+                startWeek: yw(11),
+                endWeek: yw(11),
                 length: 1,
                 idx: 1,
                 entries: [
@@ -240,15 +243,15 @@ describe("calcCalendars (via renderGroups)", () => {
         expect(calendars.get(0)!.days[1]!.entries).toHaveLength(0);
         expect(calendars.get(1)!.days[0]!.entries).toHaveLength(1);
         expect(calendars.get(1)!.days[1]!.entries).toEqual([
-            { cluster: 1, day: 2, startHour: 10, endHour: 12, slot: 0 },
+            { cluster: 1, groups: [1], day: 2, startHour: 10, endHour: 12, slot: 0 },
         ]);
         expect(calendars.get(0)!.colorMap).toEqual(calendars.get(1)!.colorMap);
     });
 
     it("logs and skips a cluster without groups", () => {
         const sectorList: Sector[] = [{
-            startWeek: 10,
-            endWeek: 10,
+            startWeek: yw(10),
+            endWeek: yw(10),
             length: 1,
             idx: 0,
             entries: [{ groupIdx: 0, day: 1, startHour: 10, endHour: 12 }],

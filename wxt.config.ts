@@ -12,6 +12,7 @@ export default defineConfig({
     keepProfileChanges: true,
   },
   manifest: () => ({
+    name: "TISS PLUS",
     permissions: ["storage"],
     web_accessible_resources: [
       {

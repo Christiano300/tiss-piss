@@ -13,6 +13,8 @@ A Manifest V3 browser extension built with **WXT + Vite + Vue 3 + Tailwind v4**.
 
 Alias `@`/`~` both map to the repo root (WXT convention), so components live at `components/*.vue` and are imported as `@/components/...`.
 
+Note that the extension has been renamed to "TISS PLUS" in the UI and all major visible places, including all extension store listings, but the internal code, repo name, id, url, etc. still use "PISS" (the original name). This is intentional to avoid breaking existing storage keys and other internal references.
+
 ---
 
 ## Repo layout
@@ -37,8 +39,6 @@ components/
 wxt.config.ts
 package.json
 ```
-
-No popup entrypoint (removed). No `src/` directory.
 
 ---
 
@@ -96,8 +96,8 @@ renderGroups() mounts GroupCalendar.vue with groups, sectorClusterings, clustere
 ```ts
 Group = { name, status: ENROLLED|POSSIBLE|NOT_POSSIBLE|OVER|UNKNOWN, dates: CalendarDateTime[], weekDates: WeekDateTime[], index }
 GroupTimeEntry = { groupIdx, startHour, endHour, day }
-Sector = { startWeek, endWeek, length, idx, entries: GroupTimeEntry[] }
-WeekClustering = { startWeek, endWeek, length, clusters: number[][] }   // each inner array = group indices
+Sector = { startWeek: YearWeek, endWeek: YearWeek, length, idx, entries: GroupTimeEntry[] }
+WeekClustering = { startWeek: YearWeek, endWeek: YearWeek, length, clusters: number[][] }   // each inner array = group indices
 ClusteringSector = { startIdx, endIdx, clusters: number[][], length }
 ```
 
@@ -106,7 +106,7 @@ From `groupRender.ts`:
 ```ts
 ClusterInfo = { idx, color, groups: number[] }
 InfoClusteredSector = { startIdx, endIdx, clusters: ClusterInfo[] }
-CalendarEntry = { cluster, day, startHour, endHour, slot }
+CalendarEntry = { cluster, groups: number[], day, startHour, endHour, slot }
 CalendarDay = { day, slots, entries: CalendarEntry[] }
 CalendarWeek = { days: CalendarDay[], colorMap: Map<clusterIdx, color> }
 AllCalendars = Map<sectorIdx, CalendarWeek>
@@ -116,7 +116,8 @@ From `date.ts`:
 
 ```ts
 CalendarDateTime = { day, month, year, startHour, endHour }
-WeekDateTime = { week, year, startHour, endHour, weekDay }
+WeekDateTime = { week: YearWeek, startHour, endHour, weekDay }
+YearWeek = { week, year }
 CalendarDate = { year, month, day }
 ```
 
@@ -125,9 +126,9 @@ CalendarDate = { year, month, day }
 | Function | Purpose | Caveat |
 |----------|---------|--------|
 | `getWeek()` | ISO 8601 week via Thursday-nearest (UTC) | Deliberate UTC (see audit exceptions) |
-| `weekIter()` | Generator of week numbers between dates | Handles year boundary in tests; compares week numbers |
+| `weekIter()` / `yearWeekIter()` | Generator of `YearWeek`s between dates / YearWeeks | Handles year boundary in tests; compares (year, week) pairs |
 | `calcGroupSectors` | Merge consecutive weeks with identical `entries` arrays | |
-| `perSectorClustering` | Greedy: place each group in first cluster where all its entries overlap some cluster entry | Order-dependent, not maximal |
+| `perSectorClustering` | Place each group in the first cluster whose first group has an identical entry set (day + start + end) | Exact set equality: overlapping-but-different and strict-subset groups stay separate, since the calendar renders only the representative group's entries per cluster |
 | `calcClusterSectors` | Merge adjacent sectors with identical `clusters` arrays | |
 | `getClusterColors` | Assign colors by sorted group-index key; non-overlapping clusters first, then avoid reused colors on overlap | Clusters sharing group indices get related colors |
 | `calcCalendars` | Per-sector day grids (7 days × 17 hours) with greedy slot packing | Uses first group of each cluster as representative |
@@ -210,17 +211,3 @@ Nav favorites details:
 - `wxt.config.ts`: permissions `storage` (plus `favicon` on Chrome); web-accessible resources `icons/*.svg`, `TUWEL_Logo.png`; gecko id `tiss-piss@patzl.dev`
 - Scripts: `dev`, `dev:firefox`, `build`, `build:firefox`, `zip`, `zip:firefox`, `compile` (`vue-tsc --noEmit`), `test` (`vitest run`), `postinstall` (`wxt prepare`)
 - Tests: vitest + happy-dom; files `date.test.ts`, `groups.test.ts`, `groupRender.test.ts` (37 tests)
-
----
-
-## Files (relevant)
-
-- `entrypoints/tiss.content/index.ts` — content script entry point
-- `entrypoints/tiss.content/date.ts` / `date.test.ts`
-- `entrypoints/tiss.content/groups.ts` / `groups.test.ts`
-- `entrypoints/tiss.content/groupRender.ts` / `groupRender.test.ts`
-- `entrypoints/tiss.content/navFavorites.ts`
-- `entrypoints/tiss.content/dashboard.ts`
-- `entrypoints/tiss.content/media.ts`
-- `components/Dashboard.vue`, `components/GroupCalendar.vue`, `components/SpotilightSearch.vue`
-- `wxt.config.ts`, `package.json`, `tsconfig.json`

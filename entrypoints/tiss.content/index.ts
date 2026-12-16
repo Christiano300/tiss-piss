@@ -1,4 +1,5 @@
 import pageCss from "./pageStyle.css?inline";
+import groupCalendarCss from "../../components/GroupCalendar.vue?vue&type=style&index=0&inline&lang.css";
 import "./shadowStyle.css";
 import { mountDashboard } from "./dashboard";
 import { injectNavStars } from "./navFavorites";
@@ -22,11 +23,13 @@ export default defineContentScript({
       return;
     }
 
-    // find out asset base url, usually static/<version>/global
+    // find out asset base url, usually static/<version>/global.
+    // is not guaranteed to start with https: because if the user is not logged in,
+    // then the link will be relative to / for some fucking reason
     const assetBaseUrl = document
       .querySelector('link[rel="stylesheet"][href$="basic.css"]')
       ?.getAttribute("href")
-      ?.match(/(https:\/\/tiss.tuwien.ac.at[/\w.-]+?)\/css\/.+?.css/)?.[1];
+      ?.match(/(https:\/\/tiss.tuwien.ac.at)?([/\w.-]+?)\/css\/.+?.css/)?.[2];
 
     let isLightMode = false;
     if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -38,7 +41,7 @@ export default defineContentScript({
 
     // inject css
     const styleEl = document.createElement("style");
-    styleEl.textContent = pageCss;
+    styleEl.textContent = pageCss + (typeof groupCalendarCss === "string" ? groupCalendarCss : "");
     document.head.appendChild(styleEl);
 
     // get locale
@@ -71,9 +74,10 @@ export default defineContentScript({
 });
 
 function replaceImages(assetBaseUrl: string | undefined, isLightMode: boolean) {
-  document.querySelectorAll("img").forEach((el) => {
-    replaceImageURL(el, assetBaseUrl ?? "", isLightMode);
-  });
+  if (assetBaseUrl)
+    document.querySelectorAll("img").forEach((el) => {
+      replaceImageURL(el, assetBaseUrl, isLightMode);
+    });
 
   document.querySelectorAll(".item-incomplete .ui-accordion-header").forEach((el) => {
     replaceBackgroundIcon(el as HTMLElement, "cross");
@@ -91,8 +95,6 @@ function replaceImages(assetBaseUrl: string | undefined, isLightMode: boolean) {
     replaceBackgroundIcon(el as HTMLImageElement, "envelope");
   });
 }
-
-
 
 function checkCustomPages() {
   const customPageMap: Record<string, [string, (container: Element) => void]> = {
@@ -188,7 +190,12 @@ function storeFavorites() {
 function cleanupHtml(assetBaseUrl: string | undefined) {
   const logo = document.querySelector("#logo");
   if (logo) {
-    const pissText = localStorage.getItem("tiss-piss-piss-text") || "PLUS";
+    let pissText = localStorage.getItem("tiss-piss-piss-text") || "PLUS";
+    // ensure that the value is either "PLUS" or "PISS"
+    if (pissText !== "PLUS" && pissText !== "PISS") {
+      pissText = "PLUS";
+      localStorage.setItem("tiss-piss-piss-text", pissText);
+    }
     logo.innerHTML = `
     <a href="/education/favorites.xhtml?psite=dash">
       <span class="logo-text">TISS</span>
@@ -197,7 +204,7 @@ function cleanupHtml(assetBaseUrl: string | undefined) {
     </a>`;
   }
   const tuLogo = document.querySelector("#tuLogo");
-  if (tuLogo)
+  if (tuLogo && assetBaseUrl)
     tuLogo.outerHTML = `
       <a id="piss-tuLogo" href="https://www.tuwien.ac.at/">
        <img src="${assetBaseUrl}/images/mobile/tu_logo.png" alt="TU Wien Logo">
@@ -226,7 +233,7 @@ function cleanupHtml(assetBaseUrl: string | undefined) {
   // move links on the right side of the header actually to the right side of the header
   const paperHead = document.querySelector("#paperHead");
   const headerRight = document.querySelector("#headerRight");
-  if (headerRight &&  paperHead) headerRight.prepend(paperHead);
+  if (headerRight && paperHead) headerRight.prepend(paperHead);
 
   // move nav links to header
   const oldContainer = document.querySelector("#mainNav");
@@ -238,8 +245,10 @@ function cleanupHtml(assetBaseUrl: string | undefined) {
     target.prepend(newContainer);
     oldContainer.remove();
   }
-
-  (document.querySelector("#lehreLink")! as HTMLLinkElement).href = "/education/favorites.xhtml";
+  const lehreLink = document.querySelector("#lehreLink");
+  if (lehreLink) {
+    (lehreLink as HTMLLinkElement).href = "/education/favorites.xhtml";
+  }
 
   // remove spacing above group list
   document.getElementById("groupContentForm:groupListPanel")?.querySelector("br")?.remove();

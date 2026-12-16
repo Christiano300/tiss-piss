@@ -42,7 +42,7 @@ describe("parseGroupList", () => {
             name: "3",
             status: GroupEnrolStatus.POSSIBLE,
             dates: [{ year: 2025, month: 3, day: 3, startHour: 10, endHour: 12 }],
-            weekDates: [{ year: 2025, week: 10, weekDay: 1, startHour: 10, endHour: 12 }],
+            weekDates: [{ week: { week: 10, year: 2025 }, weekDay: 1, startHour: 10, endHour: 12 }],
             index: 0,
         }]);
     });
@@ -111,7 +111,7 @@ describe("parseGroupList", () => {
         expect(parseGroupList()[0]!.dates).toHaveLength(1);
     });
 
-    it("drops groups without a schedule table but keeps original indices", () => {
+    it("drops groups without a schedule table and reindexes the rest", () => {
         render([
             `<div class="groupWrapper">
                 <div class="groupHeader"><div></div><div class="header_element"><span class="bold">Angemeldet</span></div></div>
@@ -123,7 +123,9 @@ describe("parseGroupList", () => {
         const groups = parseGroupList();
         expect(groups).toHaveLength(1);
         expect(groups[0]!.name).toBe("2");
-        expect(groups[0]!.index).toBe(1);
+        // index must equal the array position: GroupCalendar looks groups up as props.groups[groupIdx]
+        expect(groups[0]!.index).toBe(0);
+        expect(groups[groups[0]!.index]).toBe(groups[0]);
     });
 
     it("falls back to 'Unknown' and UNKNOWN status when metadata is missing", () => {
@@ -179,8 +181,8 @@ describe("runGroupListScript pipeline", () => {
         // Week 11: G2 moved to Monday 14-16, so every group is its own cluster.
         expect(sectors).toEqual([
             {
-                startWeek: 10,
-                endWeek: 10,
+                startWeek: { week: 10, year: 2025 },
+                endWeek: { week: 10, year: 2025 },
                 length: 1,
                 idx: 0,
                 entries: [
@@ -190,8 +192,8 @@ describe("runGroupListScript pipeline", () => {
                 ],
             },
             {
-                startWeek: 11,
-                endWeek: 11,
+                startWeek: { week: 11, year: 2025 },
+                endWeek: { week: 11, year: 2025 },
                 length: 1,
                 idx: 1,
                 entries: [
@@ -203,8 +205,8 @@ describe("runGroupListScript pipeline", () => {
         ]);
 
         expect(sectorClusterings).toEqual([
-            { startWeek: 10, endWeek: 10, length: 1, clusters: [[0, 1], [2]] },
-            { startWeek: 11, endWeek: 11, length: 1, clusters: [[0], [1], [2]] },
+            { startWeek: { week: 10, year: 2025 }, endWeek: { week: 10, year: 2025 }, length: 1, clusters: [[0, 1], [2]] },
+            { startWeek: { week: 11, year: 2025 }, endWeek: { week: 11, year: 2025 }, length: 1, clusters: [[0], [1], [2]] },
         ]);
 
         expect(clusteringSectors).toEqual([
@@ -230,8 +232,8 @@ describe("runGroupListScript pipeline", () => {
         const [groups, sectors, sectorClusterings, clusteringSectors] = mockRender.mock.calls[0]!;
         expect(groups).toHaveLength(2);
         expect(sectors).toEqual([{
-            startWeek: 10,
-            endWeek: 11,
+            startWeek: { week: 10, year: 2025 },
+            endWeek: { week: 11, year: 2025 },
             length: 2,
             idx: 0,
             entries: [
@@ -239,7 +241,7 @@ describe("runGroupListScript pipeline", () => {
                 { groupIdx: 1, startHour: 10, endHour: 12, day: 1 },
             ],
         }]);
-        expect(sectorClusterings).toEqual([{ startWeek: 10, endWeek: 11, length: 2, clusters: [[0, 1]] }]);
+        expect(sectorClusterings).toEqual([{ startWeek: { week: 10, year: 2025 }, endWeek: { week: 11, year: 2025 }, length: 2, clusters: [[0, 1]] }]);
         expect(clusteringSectors).toEqual([{ startIdx: 0, endIdx: 0, length: 1, clusters: [[0, 1]] }]);
     });
 
@@ -256,9 +258,26 @@ describe("runGroupListScript pipeline", () => {
 
         const [, sectors, sectorClusterings] = mockRender.mock.calls[0]!;
         expect(sectors).toHaveLength(1);
-        expect(sectors[0]).toMatchObject({ startWeek: 52, endWeek: 2, length: 3 });
+        expect(sectors[0]).toMatchObject({ startWeek: { week: 52, year: 2024 }, endWeek: { week: 2, year: 2025 }, length: 3 });
         expect(sectors[0]!.entries.map(entry => entry.day)).toEqual([1]);
-        expect(sectorClusterings).toEqual([{ startWeek: 52, endWeek: 2, length: 3, clusters: [[0]] }]);
+        expect(sectorClusterings).toEqual([{ startWeek: { week: 52, year: 2024 }, endWeek: { week: 2, year: 2025 }, length: 3, clusters: [[0]] }]);
+    });
+
+    it("does not cluster a group whose entries are a strict subset of another group's", () => {
+        render([
+            groupHtml("1", "Angemeldet", [
+                ["03.03.2025", "10:00", "12:00"],
+                ["05.03.2025", "10:00", "12:00"],
+            ]),
+            groupHtml("2", "Angemeldet", [
+                ["03.03.2025", "10:00", "12:00"],
+            ]),
+        ].join(""));
+
+        runGroupListScript();
+
+        const [, , sectorClusterings] = mockRender.mock.calls[0]!;
+        expect(sectorClusterings[0]!.clusters).toEqual([[0], [1]]);
     });
 
     it("does not render when the URL has no course number", () => {

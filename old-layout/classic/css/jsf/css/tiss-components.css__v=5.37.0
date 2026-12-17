@@ -1,0 +1,27 @@
+.staticSuccessMessage {
+    color: #447839;
+    border: 1px solid #7bba6e;
+    background: url("https://tiss.tuwien.ac.at/static/2.6.3/global/icons/message-tick.png") no-repeat 14px 7px #ddf2d9;
+}
+
+.staticErrorMessage {
+    color: #843f3f;
+    border: 1px solid #ba6e6e;
+    background: url("https://tiss.tuwien.ac.at/static/2.6.3/global/icons/message-cross.png") no-repeat 14px 7px #f2dada;
+}
+
+/* Template list for static messages */
+.static-messages:has(*) {
+    margin-top: 2.4rem;
+}
+
+.static-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+/* Workaround to remove margin of individual messages and apply a uniform gap */
+.static-messages > * {
+    margin: 0 !important;
+}

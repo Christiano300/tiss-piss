@@ -1,0 +1,744 @@
+:root {
+    --filter-blue: brightness(0) saturate(100%) invert(24%) sepia(71%) saturate(1770%) hue-rotate(175deg) brightness(99%) contrast(103%)
+}
+
+/* Fix very weird bottom hr on schedules. */
+.fc-time-grid-container {
+    height: initial !important;
+}
+
+/* Fix weird margins in p:message */
+div.ui-messages > div > ul > li {
+    margin: 0;
+}
+
+/* Fix weird scrollbar on Firefox.
+ *
+ * See Redmine #36709 for further details.
+ */
+.fc-time-grid-container {
+    overflow: initial !important;
+}
+
+/* Fix tooltip icon inside labels.
+ *
+ * At the time of writing, labels are 20px high, tooltip icons only 16px. This looks weird.
+ */
+label > .tissTooltip > .tooltipIcon {
+    margin-bottom: -2px;
+}
+
+/* Fix #64512: Select overflows on mobile.
+ *
+ * At the time of writing, select has a max-width of 350px (from content.css) - to much for mobiles.
+ */
+@media only screen and (max-width: 949px) {
+    select {
+        max-width: 320px;
+    }
+}
+
+/* Fix horizontal icon alignment within icon-buttons.
+ *
+ * Till now PrimeIcons had to be opt-in, but are now used by default from PF-components.
+ * Overrides tiss-statics to add padding between icon and button-text. */
+button.ui-button-text-icon-left .ui-button-text {
+    padding-left: 15px !important;
+}
+
+/* Fix overlapping of schedule event time & title containers. In some cases time gets unreadable.
+With this change the title container takes space only after time is fully visible. */
+.fc-h-event .fc-event-title-container {
+    flex-basis: 0;
+}
+
+/* #92977: schedule buttons - some quick fixes to restore previous look & feel */
+.fc .fc-button-primary {
+    background-color: #f2c998 !important;
+    border: 1px solid #c48941 !important;
+    color: #804600 !important;
+    text-shadow: 0 1px 0 white !important;
+}
+
+.fc .fc-button:disabled {
+    pointer-events: none;
+}
+
+.fc .fc-button-primary:not(:disabled):active, .fc .fc-button-primary:not(:disabled).fc-button-active {
+    background-color: #cd6a00 !important;
+    border-color: #9d5601 !important;
+    text-shadow: 0 -1px 0 #9d5601 !important;
+    color: white !important;
+    background-image: url("https://tiss.tuwien.ac.at/static/2.6.3/global/images/button_primary.png") !important;
+}
+
+.fc-col-header-cell-cushion:hover {
+    text-decoration: none;
+}
+
+/* #94266 - broken print.css - FullCalendar.js uses this attribute on table parts */
+@media print {
+    .fc *[aria-hidden="true"] {
+        display: revert; /* Reverts to the previous style origin - in this case the default values for table from the UA are reapplied */
+    }
+}
+
+/* Similar to .styledList  */
+.styledOrderedList {
+    list-style-type: decimal;
+    padding-left: 2em;
+    line-height: 1.6em;
+}
+
+/* Fix weird misplacement of icon in DataTable header row */
+.ui-datatable .ui-rowgroup-header .ui-rowgroup-toggler-icon {
+    display: inline-block;
+}
+
+/* Fix overflow in dialog title */
+.ui-dialog .ui-dialog-titlebar .ui-dialog-title {
+    display: inline-block;
+    float: none;
+    width: calc(100% - 50px); /* makes space for the icon */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Gives tooltip some max-width and proper text wrapping */
+.ui-tooltip {
+    max-width: 400px;
+    white-space: pre-wrap;
+}
+
+/**
+ Missing styles for various PrimeFaces components
+ */
+
+/** Chips **/
+.ui-chips .ui-chips-container {
+    width: auto;
+    color: #494949;
+    background: white url("https://tiss.tuwien.ac.at/static/2.6.3/global/images/light_grey_gradient.png") repeat-x !important;
+    border: 1px solid silver !important;
+    border-radius: 2px;
+}
+
+/* allow horizontal scrolling if one chip is bigger than fixed width */
+.ui-chips .ui-chips-container {
+    overflow-x: auto !important;
+}
+.ui-chips-token {
+    overflow: visible !important;
+}
+
+/* Normally PF would align the list of tokens using margin-collapse and tweaking of padding/margin values over various elements.
+Using flex seems simpler and cleaner */
+.ui-chips .ui-chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    flex-grow: 1;
+    gap: .5rem;
+    padding: .5rem;
+}
+.ui-chips-token, .ui-chips-input-token, .ui-chips-input-token input {
+    margin: 0 !important;
+}
+.ui-chips-input-token {
+    flex-grow: 0;
+}
+
+.ui-chips-token {
+    background-color: #ddd;
+    border: unset !important;
+}
+
+.ui-chips-token-label {
+    padding: 0 2rem 0 .5rem;
+}
+
+.ui-chips-input-token input {
+    padding: .125rem .25rem;
+}
+
+.ui-chips-input-token input, .ui-chips-token {
+    border-radius: 5px;
+}
+
+.ui-state-hover .ui-chips-token-icon.ui-icon {
+    background-image: url("https://tiss.tuwien.ac.at/static/2.6.3/global/images/ui-icons.png");
+}
+
+/** AutoComplete multiple **/
+.ui-autocomplete .ui-autocomplete-multiple-container {
+    width: auto;
+    color: #494949;
+    background: white url("https://tiss.tuwien.ac.at/static/2.6.3/global/images/light_grey_gradient.png") repeat-x !important;
+    border: 1px solid silver !important;
+    border-radius: 2px;
+}
+
+/* allow horizontal scrolling if one chip is bigger than fixed width */
+.ui-autocomplete .ui-autocomplete-multiple-container {
+    overflow-x: auto !important;
+}
+.ui-autocomplete-token {
+    overflow: visible !important;
+}
+
+/* Same as for chips: Normally PF would align the list of tokens using margin-collapse. Using flex seems simpler and cleaner */
+.ui-autocomplete .ui-autocomplete-multiple-container {
+    display: flex;
+    flex-wrap: wrap;
+    flex-grow: 1;
+    gap: .5rem;
+    padding: .5rem;
+}
+.ui-autocomplete-token, .ui-autocomplete-input-token, .ui-autocomplete-input-token input {
+    margin: 0 !important;
+}
+.ui-autocomplete-input-token {
+    flex-grow: 0;
+}
+
+.ui-autocomplete-token {
+    background-color: #ddd;
+    border: unset !important;
+}
+
+.ui-autocomplete-token-label {
+    padding: 0 2rem 0 .5rem;
+}
+
+.ui-autocomplete-input-token input {
+    padding: .125rem .25rem;
+}
+
+.ui-autocomplete-input-token input, .ui-autocomplete-token {
+    border-radius: 5px;
+}
+
+.ui-state-hover .ui-autocomplete-token-icon.ui-icon {
+    background-image: url("https://tiss.tuwien.ac.at/static/2.6.3/global/images/ui-icons.png");
+}
+
+/** TextEditor **/
+:root {
+    --text-color: #444;
+    --surface-a: white;
+}
+
+/** Spinner **/
+.ui-spinner input {
+    margin-right: 0 !important;
+}
+.ui-spinner .ui-spinner-button {
+    right: 0;
+}
+
+/** SelectOneMenu **/
+.ui-selectonemenu {
+    min-width: auto;
+    color: #494949;
+    background: white url("https://tiss.tuwien.ac.at/static/2.6.3/global/images/light_grey_gradient.png") repeat-x !important;
+    border: 1px solid silver !important;
+    border-radius: 2px !important;
+}
+.ui-selectonemenu, .ui-selectonemenu-label {
+    box-sizing: border-box; /* Ensures that the padding for the trigger is included in the overall element size */
+}
+.ui-selectonemenu-item.ui-state-hover {
+    background-color: #ddd;
+}
+.ui-selectonemenu-item.ui-state-highlight {
+    background-color: silver !important;
+    border: none !important;
+}
+.ui-selectonemenu-trigger {
+    background-color: #ebebeb;
+    border: unset !important; /* workaround: resets other sides - fights against `panel.css` */
+    border-left: 1px solid silver !important;
+    border-radius: 0 2px 2px 0;
+}
+.ui-selectonemenu-trigger.ui-state-hover,
+.ui-selectonemenu-trigger.ui-state-focus {
+    border-left: 1px solid gray !important;
+    background-color: #ddd !important;
+}
+.ui-selectonemenu.ui-state-hover,
+.ui-selectonemenu.ui-state-focus {
+    border: 1px solid gray !important;
+}
+.ui-selectonemenu.ui-state-focus {
+    box-shadow: 0 0 8px gray !important;
+}
+
+.ui-selectonemenu-panel {
+    background-color: white;
+    border-radius: 2px !important;
+    border: 1px solid silver !important;
+}
+.ui-selectonemenu-panel .ui-selectonemenu-list {
+    background: unset !important;
+}
+.ui-selectonemenu-panel .ui-selectonemenu-items {
+    font-size: 1.1em; /* fixes small font-size due to nested .ui-widget*/
+}
+
+/* SelectOneMenu - filter */
+.ui-selectonemenu-panel .ui-selectonemenu-filter-container {
+    box-sizing: border-box;
+}
+.ui-selectonemenu-panel .ui-selectonemenu-filter-container .ui-icon {
+    position: absolute;
+    top: 50%;
+    left: 1.5rem;
+    transform: translate(-50%, -50%);
+}
+.ui-selectonemenu-panel .ui-selectonemenu-filter {
+    width: 100%;
+    margin: 0 !important;
+    padding-left: 2rem;
+}
+
+/* SelectOneMenu - reverts styles from workforce/widget.css */
+.ui-selectonemenu-trigger {
+    height: 100% !important;
+    margin: 0 !important;
+}
+.ui-selectonemenu-trigger.ui-state-hover {
+    border-radius: 1px !important;
+}
+.ui-selectonemenu .ui-selectonemenu-label {
+    border: none !important;
+    background: unset !important;
+    margin: 0 !important;
+    padding: 4px !important; /* default of .ui-inputfield*/
+    position: static !important;
+}
+
+/** SelectCheckboxMenu - input **/
+.ui-selectcheckboxmenu {
+    color: #494949;
+    background: white url("https://tiss.tuwien.ac.at/static/2.6.3/global/images/light_grey_gradient.png") repeat-x !important;
+    border: 1px solid silver !important;
+    border-radius: 2px !important;
+    box-sizing: border-box;
+}
+.ui-selectcheckboxmenu.ui-state-hover,
+.ui-selectcheckboxmenu.ui-state-focus {
+    border: 1px solid gray !important;
+}
+.ui-selectcheckboxmenu.ui-state-focus {
+    box-shadow: 0 0 8px gray !important;
+}
+
+.ui-selectcheckboxmenu .ui-selectcheckboxmenu-trigger {
+    background-color: #ebebeb;
+    border: unset !important; /* workaround: resets other sides - fights against `panel.css` */
+    border-left: 1px solid silver !important;
+    border-radius: 0 2px 2px 0;
+}
+.ui-selectcheckboxmenu .ui-selectcheckboxmenu-trigger.ui-state-hover,
+.ui-selectcheckboxmenu .ui-selectcheckboxmenu-trigger.ui-state-focus {
+    border-left: 1px solid gray !important;
+    background-color: #ddd !important;
+}
+
+/* SelectCheckboxMenu - multiple, chips like */
+.ui-selectcheckboxmenu-multiple-container {
+    width: 100%;
+    padding: .5rem !important;
+    padding-right: 3rem !important;
+    display: flex;
+    flex-wrap: wrap;
+    flex-grow: 1;
+    gap: .5rem;
+    box-sizing: border-box;
+    background: none !important;
+}
+.ui-selectcheckboxmenu-token {
+    background-color: #ddd;
+    border: unset !important;
+    margin: 0;
+    border-radius: 5px;
+}
+.ui-state-hover .ui-selectcheckboxmenu-token-icon.ui-icon {
+    background-image: url("https://tiss.tuwien.ac.at/static/2.6.3/global/images/ui-icons.png");
+}
+/* allow horizontal scrolling if one chip is bigger than fixed width */
+.ui-selectcheckboxmenu-multiple-container {
+    overflow-x: auto !important;
+}
+.ui-selectcheckboxmenu-token {
+    overflow: visible !important;
+}
+
+/* SelectCheckboxMenu - panel and filter */
+.ui-selectcheckboxmenu-panel {
+    padding: 0;
+}
+.ui-selectcheckboxmenu-panel .ui-selectcheckboxmenu-header {
+    display: flex;
+    align-items: center;
+    border: none;
+    background-color: #eeeeee;
+    padding: .5rem 1rem;
+}
+.ui-selectcheckboxmenu-header .ui-selectcheckboxmenu-filter-container {
+    flex: 1 1 0;
+    margin: 0 .5rem;
+}
+.ui-selectcheckboxmenu-header .ui-selectcheckboxmenu-filter-container .ui-inputfield {
+    width: 100%;
+    margin: 0 !important;
+    padding: .35rem 2.5rem .35rem .35rem;
+}
+.ui-selectcheckboxmenu-close {
+    padding: 0 !important;
+    margin-left: auto; /* cant use flex-space-between due to .ui-helper-clearfix's pseudo elements before & after */
+    margin-right: 0 !important;
+}
+.ui-selectcheckboxmenu-panel .ui-selectcheckboxmenu-item {
+    display: flex;
+    align-items: center;
+    padding: .25rem 1rem;
+    cursor: unset;
+}
+/* removes its absolute positioning */
+.ui-selectcheckboxmenu-panel .ui-selectcheckboxmenu-item .ui-chkbox {
+    position: static;
+    margin-top: 0;
+    margin-right: .5rem;
+}
+.ui-selectcheckboxmenu-panel .ui-selectcheckboxmenu-item label {
+    padding-left: 0;
+    cursor: pointer;
+}
+
+/** selectManyMenu **/
+/* Similar to selectCheckboxMenu */
+.ui-selectmanymenu {
+    display: flex; /* allows to set a fixed height on the parent and keeping a correct scroll area height */
+    flex-direction: column;
+    width: auto;
+    box-sizing: border-box;
+    padding: 0;
+    border-radius: 2px;
+}
+/* selectManyMenu - header */
+.ui-selectmanymenu .ui-selectlistbox-filter-container {
+    padding: .5rem 1rem;
+    margin: 0;
+    background: #eeeeee;
+}
+.ui-selectmanymenu .ui-selectlistbox-filter-container .ui-inputfield {
+    width: 100%;
+    padding-right: 2.5rem;
+}
+.ui-selectmanymenu .ui-selectlistbox-filter-container .ui-icon {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translate(-50%, -50%);
+}
+/* selectManyMenu - content */
+.ui-selectmanymenu .ui-selectlistbox-listcontainer {
+    padding: .5rem 0;
+}
+.ui-selectmanymenu .ui-selectlistbox-listcontainer .ui-inputfield {
+    margin: 0 !important;
+}
+/* selectManyMenu - content - w/o p:column */
+.ui-selectmanymenu .ui-selectlistbox-listcontainer ul[class*='ui-selectlistbox-list'] .ui-selectlistbox-item {
+    display: flex;
+    align-items: center;
+    padding: .25rem 1rem;
+    margin: 0;
+    color: #343637;
+}
+.ui-selectmanymenu .ui-selectlistbox-listcontainer ul[class*='ui-selectlistbox-list'] .ui-selectlistbox-item .ui-chkbox {
+    display: inline-flex;
+    align-items: center;
+    margin-right: .5rem;
+}
+.ui-selectmanymenu .ui-selectlistbox-listcontainer ul[class*='ui-selectlistbox-list'] .ui-selectlistbox-item.ui-state-highlight {
+    background-color: #ddd !important;
+    border: none;
+    outline: 1px solid darkgray;
+}
+/* selectManyMenu - content - w/ p:column */
+.ui-selectmanymenu .ui-selectlistbox-listcontainer table[class*='ui-selectlistbox-list'] .ui-selectlistbox-item {
+    border: none !important;
+    border-top: 1px dashed transparent !important; /* dashed has lower prio than solid in border collapse */
+    border-bottom: 1px dashed transparent !important;
+    color: #343637 !important;
+}
+.ui-selectmanymenu .ui-selectlistbox-listcontainer table[class*='ui-selectlistbox-list'] .ui-selectlistbox-item.ui-state-highlight {
+    background-color: #ddd !important;
+    border-top: 1px solid darkgray !important;
+    border-bottom: 1px solid darkgray !important;
+}
+
+/** PF error class **/
+label.ui-state-error {
+    color: #FF3333;
+    font-weight: bold;
+}
+
+/** Panel **/
+/* Styling note: Each part (header, content, footer) defines its own border, whereas content's top border is occluded by header and content's bottom border is occluded by footer. */
+/* Sadly most of the stuff is !important, to overwrite styles targeting just e.g. .ui-widget-content */
+.ui-panel {
+    padding: 0;
+    border: none;
+}
+/* panel header */
+.ui-panel-titlebar {
+    border: 1px solid silver !important;
+    border-radius: 2px 2px 0 0 !important;
+    background-color: #ebedf0 !important;
+    color: #343637; !important; /* better contrast, taken from h1 */
+    font-weight: bold;
+}
+.ui-panel-collapsed .ui-panel-titlebar:not(:has(~ .ui-panel-footer)) {
+    border-radius: 2px !important;
+}
+/* workaround: If initial collapsed, the component misses `ui-panel-collapsed`. Thus, checking whether next sibling (content) is visible and does not have a footer. */
+.ui-panel-titlebar:has(+ div[style*="display:none"]):not(:has(~ .ui-panel-footer)),
+.ui-panel-titlebar:has(+ div[style*="display: none"]):not(:has(~ .ui-panel-footer)) {
+    border-radius: 2px !important;
+}
+/* panel content */
+.ui-panel-content {
+    border: 1px solid silver !important;
+    border-radius: 2px !important;
+}
+.ui-panel-titlebar + .ui-panel-content {
+    border-top: none !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}
+.ui-panel-content:has(+ .ui-panel-footer)  {
+    border-bottom: none !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+/* panel footer */
+.ui-panel-footer {
+    border: 1px solid silver !important;
+    border-radius:  0 0 2px 2px !important;
+    color: #343637; !important; /* better contrast, taken from h1 */
+    margin: 0 !important;
+}
+.ui-panel-collapsed .ui-panel-footer {
+    border-top: none !important;
+}
+/* workaround: If initial collapsed, the component misses `ui-panel-collapsed`. Thus, checking whether content is visible. */
+div[style*="display:none"] + .ui-panel-footer,
+div[style*="display: none"] + .ui-panel-footer {
+    border-top: none !important;
+}
+
+/** Fieldset **/
+.ui-fieldset {
+    border-radius: 2px;
+}
+.ui-fieldset-legend {
+    width: auto;
+    border: 1px solid silver;
+    border-radius: 2px;
+}
+.ui-fieldset-legend.ui-state-hover {
+    background-color: #eeeeee;
+}
+
+/** selectBooleanCheckbox **/
+.ui-chkbox {
+    display: inline-flex;
+    align-items: center;
+}
+.ui-chkbox-box {
+    border: 1px solid darkgray !important;
+    background-color: white !important;
+}
+.ui-chkbox-box.ui-state-active {
+    border: 1px solid darkgray !important;
+    background-color: darkgray !important;
+}
+.ui-chkbox-box.ui-state-hover,
+.ui-chkbox-box.ui-state-focus {
+    border: 1px solid gray !important;
+}
+.ui-chkbox-box .ui-icon-check {
+    filter: brightness(0) invert(1) !important;
+}
+.ui-chkbox-box.ui-state-active.ui-state-hover {
+    background-color: gray !important;
+}
+/* SelectBooleanCheckbox - DataTable */
+.ui-datatable .ui-selection-column .ui-chkbox-box {
+    background: white;
+}
+
+/** SelectOneRadio **/
+.ui-radiobutton {
+    margin: 0 !important;
+}
+.ui-radiobutton-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white !important;
+    border: 1px solid darkgray !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+.ui-radiobutton-box.ui-state-active {
+    border: 1px solid darkgray !important;
+    background-color: darkgray !important;
+}
+.ui-radiobutton-box .ui-radiobutton-icon {
+    margin: 0 !important;
+    background: white !important;
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+}
+/* SelectOneRadio - DataTable */
+.ui-datatable .ui-selection-column .ui-radiobutton-box {
+    background: white;
+}
+
+/** misc **/
+.ui-state-disabled {
+    opacity: .5;
+}
+
+/** Local Faces Messages **/
+/* Similar to TISS global messages, but meant for a specific component. Less space consuming. */
+.infoMessageLocal {
+    display: block;
+    width: fit-content;
+    margin-top: .5rem;
+    padding: 0.25rem 0.5rem;
+    color: #395878;
+    background-color: #d9e6f2;
+}
+.warnMessageLocal {
+    display: block;
+    width: fit-content;
+    margin-top: .5rem;
+    padding: 0.25rem 0.5rem;
+    color: #734f21;
+    background-color: #f9e8ab;
+}
+
+/** Table filter input fields **/
+.ui-column-filter.ui-inputfield {
+    color: #494949;
+    border: 1px solid silver;
+    border-radius: 2px;
+    background: white url("https://tiss.tuwien.ac.at/static/2.6.3/global/images/light_grey_gradient.png") repeat-x;
+}
+
+/** Fix alignments of table headers with sortable-icon **/
+/* Removes extra input padding / bad margin hack to avoid icon overflow */
+.ui-datatable thead th.ui-sortable-column {
+    padding-right: 7px !important; /* removes padding from widgets.css - must be aligned with general padding from widgets.css: .ui-datatable tr td, .ui-datatable tr th */
+}
+.ui-datatable .ui-sortable-column-icon {
+    margin-right: 0 !important; /* removes margin from widgets.css */
+}
+/* Avoids wrapping of sort-icon*/
+.ui-datatable .ui-column-title:has(+ .ui-sortable-column-icon) {
+    padding-right: 16px /* Gives extra space to icon to avoid overflow */;
+}
+.ui-datatable .ui-sortable-column-icon {
+    margin-left: -16px /* Takes space from title to avoid overflow */;
+}
+/* Avoids wrapping of sort-order number - same as before */
+.ui-datatable .ui-column-title:has(~ .ui-sortable-column-badge:not([class*="ui-helper-hidden"])) {
+    padding-right: 24px;
+}
+.ui-datatable .ui-sortable-column-icon:has(~ .ui-sortable-column-badge:not([class*="ui-helper-hidden"])) {
+    margin-left: -24px;
+}
+
+/** DataTable - Row Edit **/
+/* Fixes spacing and dataTable horizontal overflow issues */
+.ui-row-editor {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/** InputGroup **/
+.ui-inputgroup {
+    line-height: normal; /* resets global selector `fieldset li` */
+}
+.ui-inputgroup .ui-inputgroup-addon {
+    border-color: silver;
+    background-color: #ebebeb;
+    border-top-left-radius: 2px;
+    border-bottom-left-radius: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    white-space: nowrap; /* avoid unexpected wrapping */
+    min-width: unset; /* avoids space problems */
+}
+.ui-inputgroup > :not(:first-child) {
+    border-left: unset !important;
+    border-top-left-radius: unset !important;
+    border-bottom-left-radius: unset !important;
+}
+.ui-inputgroup > :not(:first-child).ui-state-hover {
+    border-left: unset !important;
+}
+.ui-inputgroup > :not(:first-child).ui-state-focus {
+    border-left: unset !important;
+}
+.ui-inputgroup .ui-selectonemenu .ui-selectonemenu-label {
+    padding: 2px 4px !important;
+}
+/* Aligns height and margin-bottom to TISS input */
+.ui-inputgroup .ui-inputgroup-addon:has(+ input),
+.ui-inputgroup input + .ui-inputgroup-addon {
+    padding: 2px 4px;
+    margin-bottom: 2px;
+}
+/* Fixes usage of layout classes, e.g. `largeInput`, together with inputgroup */
+.ui-inputgroup input {
+    margin-right: 0 !important;
+    flex-grow: 1;
+}
+
+/** BlockUI **/
+.ui-blockui-content {
+    border-radius: 50%;
+    border: unset;
+    padding: 8px;
+}
+/* need to go for style selector because `display: flex` would make it visible when it should not. `display: block` will be set inline by blockUI show() function */
+div[style*="display: block"].ui-blockui-content {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+}
+
+/** ToggleSwitch **/
+.ui-toggleswitch .ui-toggleswitch-slider {
+    background: #ddd;
+}
+.ui-toggleswitch.ui-toggleswitch-focus .ui-toggleswitch-slider {
+    outline:0 none;
+    outline-offset:0;
+    box-shadow:0 0 0 .2rem gray;
+}
+.ui-toggleswitch.ui-toggleswitch-checked .ui-toggleswitch-slider {
+    background: darkgray;
+}
+.ui-toggleswitch .ui-toggleswitch-handler {
+    background: white;
+}

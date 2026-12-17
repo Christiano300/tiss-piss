@@ -1,0 +1,23 @@
+/* stylelint-disable */
+/* Styles for the design-toggle of the legacy template. The styles for the new template come with the TARE styles. */
+.tl-design-toggle {
+  display: flex;
+  justify-content: center;
+  padding: 0 16px 16px 16px;
+}
+.tl-design-toggle .tl-btn,
+.tl-design-toggle .tl-design-toggle__button {
+  margin: 0 !important;
+  font-size: 11px !important;
+}
+.tl-design-toggle .tl-btn.primaryButton,
+.tl-design-toggle .tl-design-toggle__button.primaryButton {
+  border-radius: 0 4px 4px 0;
+}
+.tl-design-toggle .tl-btn:not(.primaryButton),
+.tl-design-toggle .tl-design-toggle__button:not(.primaryButton) {
+  border-radius: 4px 0 0 4px;
+  border-right: none;
+}
+
+/* stylelint-disable *//*# sourceMappingURL=design-toggle-legacy.css.map */

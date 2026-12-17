@@ -1,0 +1,55 @@
+<header class="tl-layout__header tl-header">
+                <div class="tl-header__sidebar">
+                    <button type="button" class="tl-sidebar-toggle js-tl-sidebar-toggle" aria-label="Seitenmenü ein-/ausblenden" aria-controls="sidebar" aria-expanded="false">
+                        <span class="tl-sidebar-toggle__icon"></span>
+                    </button>
+                    <div class="tl-brand">
+                        <a class="tl-brand__link" href="/" aria-label="TISS Startseite">
+                            <div class="tl-brand__icon"></div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="tl-header__content">
+                    <nav id="main-navigation" class="tl-media-desktop-only tl-navigation" aria-label="Hauptnavigation">
+
+    <a href="/curriculum/studyCodes.xhtml" class="tl-navigation__item tl-navigation__item--education" aria-current="page">
+        <div class="tl-navigation__icon"></div>
+        <div class="tl-navigation__label">Lehre</div>
+    </a>
+    <a href="/fpl/" class="tl-navigation__item tl-navigation__item--research" aria-current="false">
+        <div class="tl-navigation__icon"></div>
+        <div class="tl-navigation__label">Forschung</div>
+    </a>
+    <a href="/" class="tl-navigation__item tl-navigation__item--organization" aria-current="false">
+        <div class="tl-navigation__icon"></div>
+        <div class="tl-navigation__label">Organisation</div>
+    </a>
+                    </nav>
+
+                    <div class="tl-settings"><form id="j_id_v" name="j_id_v" method="post" action="/education/favorites.xhtml" enctype="application/x-www-form-urlencoded">
+                            <input type="hidden" id="language-current" value="de"><select id="j_id_v:j_id_x" name="j_id_v:j_id_x" size="1" onchange="myfaces.ab(this,event,'valueChange','','')" class="tl-language-switch" aria-label="Sprache auswählen">	<option value="de" selected="selected" lang="de">DE</option>	<option value="en" lang="en">EN</option></select><input type="hidden" name="j_id_v_SUBMIT" value="1"><input type="hidden" name="jakarta.faces.ViewState" id="j_id__v_0:jakarta.faces.ViewState:1" value="VIEWSTATE_SCRUBBED" autocomplete="off"><input type="hidden" id="j_id__v_0:jakarta.faces.ClientWindow:1" name="jakarta.faces.ClientWindow" value="CLIENTWINDOW_SCRUBBED"></form>
+                        <div class="tl-user-area">
+                                <button type="button" popovertarget="user-area-list" class="tl-user-area__menu" aria-haspopup="menu" aria-label="Benutzermenü"><img alt="" class="tl-user-area__avatar">
+                                    <span class="tl-user-area__icon"></span>
+                                </button>
+                                <ul id="user-area-list" popover="auto" class="tl-user-area__list">
+                                    <li>
+                                        <a href="https://tiss.tuwien.ac.at/adressbuch/adressbuch/person/457555.html">
+                                            <span>Profil</span>
+                                        </a>
+                                    </li>
+                                    <li class="tl-user-area__list-divider" aria-hidden="true"></li>
+                                    <li>
+                                        <a href="/admin/authentifizierung/logout">
+                                            Abmelden
+                                        </a>
+                                    </li>
+                                </ul>
+                        </div>
+                        <a class="tl-settings__logo" href="https://www.tuwien.at" target="_blank" aria-label="TU Wien Hauptseite">
+                            <div class="tl-settings__logo-icon"></div>
+                        </a>
+                    </div>
+                </div>
+            </header>

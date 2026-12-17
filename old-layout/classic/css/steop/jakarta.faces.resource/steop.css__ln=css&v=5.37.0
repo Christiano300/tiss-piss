@@ -1,0 +1,94 @@
+.noborder.ui-datatable {
+    margin: 0;
+}
+
+.noborder.ui-datatable table {
+    border: 0 hidden;
+    border-collapse: separate;
+}
+
+.noborder.ui-datatable table thead {
+    display: none;
+}
+
+.noborder.ui-datatable tr {
+    border: 0 transparent;
+}
+
+.ui-datatable tr.item-complete,
+.item-complete .ui-accordion-header {
+    background: #cde1c9;
+    color: #3B5323;
+    border-bottom: 2pt solid #aacda3;
+    box-sizing: border-box;
+}
+
+.ui-datatable tr.item-incomplete,
+.item-incomplete .ui-accordion-header {
+    background: #f2dede;
+    color: #b94a48;
+    border-bottom: 2pt solid #cfb8bb;
+    box-sizing: border-box;
+}
+
+.item-incomplete .ui-accordion-header {
+    background: #f2dede url("https://tiss.tuwien.ac.at/static/2.6.3/global/icons/cross.png") no-repeat 95%;
+}
+
+.item-complete .ui-accordion-header {
+    background: #cde1c9 url("https://tiss.tuwien.ac.at/static/2.6.3/global/icons/tick.png") no-repeat 95%;
+}
+
+.item-complete .ui-datatable tr.item-incomplete {
+    background: #f0f0f0;
+    color: #807e7e;
+    border-bottom: 2pt solid #cfcfcf;
+    box-sizing: border-box;
+}
+
+.ui-accordion .ui-accordion-content  {
+    padding: 0 1em 1em 2.2em;
+}
+
+.iconsRightPadding {
+    margin: 4px;
+}
+
+.item-list {
+    width: 100%;
+    overflow-y: auto;
+}
+
+@media screen and (max-height: 771px) {
+    .item-list {
+        height: 300px;
+    }
+}
+
+@media screen and (max-height: 500px) {
+    .item-list {
+        height: 100px;
+    }
+}
+
+.invisible tr.ui-widget-content,
+.invisible td.ui-panelgrid-cell {
+    background: none;
+    border: none;
+}
+
+div.ui-message-info,
+div.ui-message-error,
+div.ui-message-warn,
+div.ui-message-fatal {
+    padding: 7px;
+}
+
+.ui-tooltip ol {
+    list-style: decimal;
+    padding-left: 10pt;
+}
+
+#content .steop-progress-panel h2 {
+    margin: 3px 0;
+}

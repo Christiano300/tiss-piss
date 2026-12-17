@@ -1,0 +1,67 @@
+.bta-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 1.6rem;
+    gap: 2.4rem;
+    border-radius: 0.2rem;
+    border: 1px solid #069; /* primary-500 */
+    background: #e0e7eb; /* primary-300 */
+
+    @media screen and (max-width: 529px) {
+        flex-direction: column;
+        align-items: start;
+    }
+}
+
+.bta-banner__header {
+    position: absolute;
+    top: 1.6rem;
+    right: 1.6rem;
+}
+
+.bta-banner__close {
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    /* resets styling from legacy theme */
+    background: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    &:focus {
+        box-shadow: none !important;
+    }
+}
+
+.bta-banner--hidden {
+    display: none;
+    visibility: hidden;
+}
+
+.bta-banner__logo {
+    width: 11rem;
+    height: 11rem;
+}
+
+.bta-banner__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    gap: 1.6rem;
+}
+
+.bta-banner__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.bta-banner__title {
+    margin: 0 !important;
+    padding: 0 !important;
+}

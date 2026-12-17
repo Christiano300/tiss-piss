@@ -1,0 +1,76 @@
+{
+ "label": "redesign",
+ "url": "https://tiss.tuwien.ac.at/education/favorites.xhtml?jfwid=6562&dsrid=69",
+ "title": "Favoriten | TU Wien",
+ "htmlAttrs": [
+  [
+   "lang",
+   "de"
+  ]
+ ],
+ "bodyAttrs": [
+  [
+   "class",
+   "tl-skin--education lehre"
+  ]
+ ],
+ "dataTheme": null,
+ "pissEls": 0,
+ "styleCount": 1,
+ "extStylePresent": false,
+ "stylesheets": [
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/primeicons/primeicons.css?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/font-awesome/6.5.1/css/fontawesome.min-jsf.css?ln=webjars&v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/font-awesome/6.5.1/css/v4-shims-jsf.css?ln=webjars&v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/font-awesome/6.5.1/css/solid.min-jsf.css?ln=webjars&v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/font-awesome/6.5.1/css/brands.min-jsf.css?ln=webjars&v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/components.css?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/static/3.0.0/global_tare/css/view-transition.css",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/css/award/bta-banner.css?v=5.37.0",
+  "https://tiss.tuwien.ac.at/static/2.6.3-tare/global/css/statusMessage.css",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/favorites.css?ln=css&v=5.37.0",
+  "https://tiss.tuwien.ac.at/static/3.0.0/global_tare/css/frame.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3-tare/global/css/reset.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3-tare/global/css/basic.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3-tare/global/css/content.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3-tare/global/css/widgets.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3-tare/global/css/print.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3-tare/global/css/mobile.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3-tare/global/css/statusMessage.css",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/css/tiss-components.css?v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/css/workarounds.css?ln=jtiss&v=5.37.0",
+  "https://tiss.tuwien.ac.at/includes/rtiss_web_components.css?v=1797433828"
+ ],
+ "scripts": [
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/jquery/jquery.js?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/jquery/jquery-plugins.js?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/core.js?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/components.js?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/watermark/watermark.js?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/touch/touchswipe.js?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/windowhandler.js?ln=deltaspike&v=2.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/faces.js?ln=jakarta.faces&v=4.0.2",
+  "https://tiss.tuwien.ac.at/static/2.6.3-tare/global/js/statusMessage.js",
+  "https://tiss.tuwien.ac.at/includes/include_rtiss_web_components.js",
+  "https://tiss.tuwien.ac.at/includes/rtiss_web_components.js?v=1797433828",
+  "https://tiss.tuwien.ac.at/static/3.0.0/global_tare/js/frame.js",
+  "https://tiss.tuwien.ac.at/static/3.0.0/global_tare/js/button-select.js",
+  "https://tiss.tuwien.ac.at/static/3.0.0/global_tare/js/dev.js",
+  "https://tiss.tuwien.ac.at/static/2.6.3-tare/global/js/busyCursor.js",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/js/mobileNavigation.js?ln=_internal&v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/js/busyCursor.js?ln=jtiss&v=5.37.0"
+ ],
+ "contentSha256": "d09bae0969074b4bbbb9bd1e85384b264a7ccd5574bd5f99a99555915b53c662",
+ "fullSha256": "437ccb8ae742d837710f19d3fdbe4e1eb16a857acccda5c809ca832acce08fae",
+ "partPresent": {
+  "#content": true,
+  "#supNav": false,
+  "#sidebar-menu": true,
+  "header": true,
+  "footer": true,
+  "#mainNav": false,
+  "#supNavBody": false,
+  ".tl-sidebar__design-toggle": true,
+  ".tl-design-toggle": false
+ }
+}

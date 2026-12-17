@@ -1,0 +1,86 @@
+.ui-datatable table, .ui-datatable-resizable table {
+    table-layout: auto !important;
+}
+
+td.favoritesTitleCol {
+    width: 70em;
+}
+
+td.favoritesActionCol {
+    width: 36px;
+}
+
+td.favoritesActionCol div {
+    width: 25px;
+}
+
+td.favoritesActionCol a {
+    width: 8px;
+}
+
+td.favoritesH {
+    text-align: center !important;;
+}
+
+td.favoritesECTS {
+    text-align: center !important;
+}
+
+td.favoritesReg {
+    text-align: center !important;
+}
+
+td.favoritesGrp {
+    text-align: center !important;
+}
+
+td.favoritesExam {
+    text-align: center !important;
+}
+
+td.favoritesCert {
+    text-align: center !important;
+}
+
+td.favoritesActionCol2 {
+    width: 65px;
+}
+
+.actionIcon {
+    padding-left: 5px;
+}
+
+.subscriptionGroupHead {
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.subscriptionGroupTitle {
+    float: left;
+    margin: 0px !important;
+
+}
+
+.gray {
+    color: #8f8f8f;
+}
+
+.favoritesLinksPanel {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.favoritesLinksPanel > a {
+    display: flex;
+}
+
+/* Evaluation Info Message*/
+div[id="evaluationInfoMessage"].ui-widget-content{
+    padding: 11px 11px 11px 11px;
+    margin-bottom: 20px;
+    line-height: 1.3em;
+    color: #395878;
+    border: 1px solid #c1d5df;
+    background: #f1f8fc none;
+}

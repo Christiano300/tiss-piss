@@ -1,0 +1,76 @@
+{
+ "label": "classic",
+ "url": "https://tiss.tuwien.ac.at/education/favorites.xhtml?jfwid=6562&dsrid=58",
+ "title": "Favoriten | TU Wien",
+ "htmlAttrs": [
+  [
+   "xmlns",
+   "http://www.w3.org/1999/xhtml"
+  ],
+  [
+   "lang",
+   "de"
+  ]
+ ],
+ "bodyAttrs": [
+  [
+   "class",
+   "lehre de"
+  ]
+ ],
+ "dataTheme": null,
+ "pissEls": 0,
+ "styleCount": 1,
+ "extStylePresent": false,
+ "stylesheets": [
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/primeicons/primeicons.css?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/font-awesome/6.5.1/css/fontawesome.min-jsf.css?ln=webjars&v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/font-awesome/6.5.1/css/v4-shims-jsf.css?ln=webjars&v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/font-awesome/6.5.1/css/solid.min-jsf.css?ln=webjars&v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/font-awesome/6.5.1/css/brands.min-jsf.css?ln=webjars&v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/components.css?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/static/3.0.0/global_tare/css/view-transition.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3/global/css/statusMessage.css",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/css/award/bta-banner.css?v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/favorites.css?ln=css&v=5.37.0",
+  "https://tiss.tuwien.ac.at/static/3.0.0/global_tare/css/design-toggle-legacy.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3/global/css/reset.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3/global/css/basic.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3/global/css/content.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3/global/css/widgets.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3/global/css/print.css",
+  "https://tiss.tuwien.ac.at/static/2.6.3/global/css/mobile.css",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/css/tiss-components.css?v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/css/workarounds.css?ln=jtiss&v=5.37.0",
+  "https://tiss.tuwien.ac.at/includes/rtiss_web_components.css?v=1797433828"
+ ],
+ "scripts": [
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/jquery/jquery.js?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/jquery/jquery-plugins.js?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/core.js?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/components.js?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/watermark/watermark.js?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/touch/touchswipe.js?ln=primefaces&v=12.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/windowhandler.js?ln=deltaspike&v=2.0.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/faces.js?ln=jakarta.faces&v=4.0.2",
+  "https://tiss.tuwien.ac.at/static/2.6.3/global/js/statusMessage.js",
+  "https://tiss.tuwien.ac.at/includes/include_rtiss_web_components.js",
+  "https://tiss.tuwien.ac.at/includes/rtiss_web_components.js?v=1797433828",
+  "https://tiss.tuwien.ac.at/static/2.6.3/global/js/busyCursor.js",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/js/mobileNavigation.js?ln=_internal&v=5.37.0",
+  "https://tiss.tuwien.ac.at/education/jakarta.faces.resource/js/busyCursor.js?ln=jtiss&v=5.37.0"
+ ],
+ "contentSha256": "3325cf218b695effe66e22ff62606837306071ecbcf7cd191a99dcab14aa8d06",
+ "fullSha256": "5007faff29e57bfd41cf099c4177e54785555ed5d9ff16cc220efa046c70f4fc",
+ "partPresent": {
+  "#content": true,
+  "#supNav": true,
+  "#sidebar-menu": false,
+  "header": false,
+  "footer": false,
+  "#mainNav": true,
+  "#supNavBody": true,
+  ".tl-sidebar__design-toggle": false,
+  ".tl-design-toggle": true
+ }
+}
